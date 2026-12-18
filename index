@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AON AI | Always On Call for HVAC, electrical and roofing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14202b;--bg:#f6f7f5;--card:#fff;--line:#d9dedb;--mute:#55636e;--amber:#f2a900;--amberink:#14202b;--teal:#1f7a6d;--red:#b3392b;--sms:#e6efe9;--me:#14202b;--meText:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#eef2f0;--bg:#0f1a23;--card:#16242f;--line:#2a3a46;--mute:#9fb0ba;--amber:#f2b830;--teal:#4cc2ae;--red:#ff8a7a;--sms:#1d3340;--me:#f2b830;--meText:#14202b;color-scheme:dark}}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5.6vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.promo{background:var(--amber);color:var(--amberink);text-align:center;padding:10px 20px;font-weight:600;font-size:.95rem}
+.promo a{font-weight:700}
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:800 1.25rem Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 30%,transparent)}
+.nav a.l{text-decoration:none;font-size:.95rem;color:var(--mute)}
+.nav a.l:hover{color:var(--ink)}
+.sp{flex:1}
+.btn{display:inline-block;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 1rem "Public Sans",sans-serif;padding:11px 20px;border-radius:6px;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--amber);border-color:var(--amber);color:var(--amberink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:48px}
+.lead{font-size:1.2rem;color:var(--mute)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+.fine{font-size:.88rem;color:var(--mute)}
+.calc{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px}
+.calc h2{font-size:1.35rem}
+.calc label,.form label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+.calc input,.form input,.form select{width:100%;font:500 1.05rem "Public Sans",sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.out{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.big{font:800 clamp(2rem,6vw,2.7rem) Archivo,sans-serif;color:var(--red);line-height:1}
+.out p{margin:.5em 0 0;max-width:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chk{padding-left:1.1em;margin:0 0 1em}
+.chk li{margin-bottom:8px}
+.phone{background:var(--card);border:2px solid var(--ink);border-radius:28px;padding:16px;max-width:400px;margin:0 auto;width:100%}
+.alt .phone{background:var(--bg)}
+.tabs,.dtabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button,.dtabs button{flex:1;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 4px;border-radius:6px;font:500 .9rem "Public Sans",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true],.dtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.screen{min-height:340px;display:flex;flex-direction:column;gap:8px;padding:8px 2px}
+.ev{font-size:.82rem;color:var(--mute);text-align:center}
+.ev.miss{color:var(--red);font-weight:600}
+.msg{max-width:86%;padding:9px 12px;border-radius:14px;font-size:.93rem;line-height:1.4;animation:in .25s ease-out}
+.msg.ai{background:var(--sms);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.cu{background:var(--me);color:var(--meText);align-self:flex-end;border-bottom-right-radius:4px}
+.note{border:2px solid var(--teal);border-radius:10px;padding:10px 12px;font-size:.9rem;animation:in .25s ease-out}
+.note b{color:var(--teal)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dash{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:16px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.row span:last-child{color:var(--mute);text-align:right}
+.plans .card{display:flex;flex-direction:column}
+.plans .pop{border:2px solid var(--amber)}
+.price{font:800 2.4rem Archivo,sans-serif}
+.price small{font:400 1rem "Public Sans",sans-serif;color:var(--mute)}
+.was{font:500 1.1rem "Public Sans",sans-serif;color:var(--mute);margin-left:8px}
+.plans ul{padding-left:1.1em;margin:0 0 14px;flex:1}
+.plans li{margin-bottom:6px}
+.badge{align-self:flex-start;background:var(--amber);color:var(--amberink);font-size:.8rem;font-weight:700;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+details{border-top:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin:.6em 0 0}
+.form{max-width:520px}
+.msgbox{margin-top:16px;padding:14px;border:2px solid var(--teal);border-radius:10px;display:none;max-width:520px}
+.msgbox p{white-space:pre-wrap;margin:0 0 12px}
+footer{padding:32px 0;border-top:1px solid var(--line);font-size:.88rem;color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px;font-size:.92rem;max-width:90vw;display:none;z-index:20}
+@media (max-width:860px){.hero,.grid2{grid-template-columns:1fr}.grid2{gap:28px}.grid3{grid-template-columns:1fr}.nav a.l{display:none}section{padding:48px 0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="promo">Limited offer: Starter is $185/month for the first 10 clients (normally $297). <a href="#pricing">See the deal</a></div>
+<header><div class="wrap nav">
+<a class="logo" href="#top"><span class="dot"></span>AON AI</a>
+<span class="sp"></span>
+<a class="l" href="#demo">Demo</a><a class="l" href="#pricing">Pricing</a><a class="l" href="#why">Why us</a>
+<button class="btn" data-go="LOGIN">Client login</button>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+<div>
+<h1>Every missed call is a job your competitor gets.</h1>
+<p class="lead">When a customer with a dead AC or a leaking roof reaches voicemail, they call the next company. AON AI texts them back in seconds and books the visit.</p>
+<div class="cta"><button class="btn p" data-go="TRIAL">Start your 14-day free trial</button><a class="btn" href="#demo">Watch the demo</a></div>
+<p class="fine">For HVAC, electrical and roofing companies in Georgia. Cancel with 30 days’ notice.</p>
+</div>
+<div class="calc" id="calc">
+<h2>What are missed calls costing you?</h2>
+<label for="c-calls">Missed calls per week</label>
+<input id="c-calls" type="number" inputmode="numeric" min="0" value="5">
+<label for="c-job">Average job value ($)</label>
+<input id="c-job" type="number" inputmode="numeric" min="0" value="450">
+<label for="c-rate">Callers who’d hire you if you picked up (%)</label>
+<input id="c-rate" type="number" inputmode="numeric" min="0" max="100" value="30">
+<div class="out" aria-live="polite">
+<div class="big" id="o-lost">$0</div>
+<p id="o-lost-label">in work leaving each month</p>
+<p id="o-win"></p>
+</div>
+<p class="fine" style="margin:12px 0 0">Example numbers. Use your own. An estimate, not a guarantee.</p>
+</div>
+</section>
+
+<section class="alt" id="demo"><div class="wrap grid2" style="align-items:center">
+<div>
+<h2>See what your customers get when you can’t answer</h2>
+<p>Pick your trade and press play. A missed call becomes a conversation, a booked visit and a summary on your phone.</p>
+<ul class="chk">
+<li>The caller hears from your company right away.</li>
+<li>They’re asked what’s wrong and where.</li>
+<li>A visit time is picked by text.</li>
+<li>You get a short summary of the job.</li>
+</ul>
+<div class="cta"><button class="btn p" data-go="TRIAL">Get this for my company</button></div>
+<p class="fine">Names and numbers in the demo are made up.</p>
+</div>
+<div class="phone" aria-label="Missed call demo">
+<div class="tabs" role="group" aria-label="Choose a trade">
+<button aria-pressed="true" data-t="hvac">HVAC</button><button aria-pressed="false" data-t="elec">Electrical</button><button aria-pressed="false" data-t="roof">Roofing</button>
+</div>
+<div class="screen" id="screen" aria-live="polite"><div class="ev">Press play to see what happens when you can’t answer.</div></div>
+<button class="btn p" id="play" style="width:100%;margin-top:8px">Play missed call</button>
+</div>
+</div></section>
+
+<section id="services"><div class="wrap">
+<h2>What you get</h2>
+<div class="grid3">
+<div class="card"><h3>Missed-call text-back</h3><p>Every missed call gets a text from your company within seconds.</p></div>
+<div class="card"><h3>AI text replies</h3><p>Answers questions and collects the problem and address, day or night.</p></div>
+<div class="card"><h3>Appointment booking</h3><p>Customers pick a time by text and it lands on your schedule.</p></div>
+<div class="card"><h3>Estimate follow-ups</h3><p>Reminders go to people who haven’t answered your quote.</p></div>
+<div class="card"><h3>Review requests</h3><p>Happy customers are asked for a review after the job.</p></div>
+
+</div></div></section>
+
+<section class="alt" id="portal"><div class="wrap grid2" style="align-items:center">
+<div>
+<h2>Your own client portal</h2>
+<p>Log in to see every call, text and booking, from your phone or computer.</p>
+<div class="cta"><button class="btn" data-go="LOGIN">Client login</button></div>
+</div>
+<div class="dash" aria-label="Sample portal">
+<div class="dtabs" role="group"><button aria-pressed="true" data-d="calls">Calls</button><button aria-pressed="false" data-d="texts">Texts</button><button aria-pressed="false" data-d="sched">Schedule</button></div>
+<div id="dbody"></div>
+<p class="fine" style="margin:12px 0 0">Sample data for illustration.</p>
+</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+<h2>Simple pricing</h2>
+<p>Launch sale prices are shown below. Try Starter free for 14 days. The free trial includes Starter features only. If you keep it, you pay a one-time setup fee (shown on each plan) plus your monthly price by card. Growth and Premium start on their paid plan. Month to month, cancel with 30 days’ notice.</p>
+<div class="grid3 plans">
+<div class="card"><span class="badge">First 10 clients</span><h3>Starter</h3><div class="price">$185<small>/month</small><s class="was">$297</s></div><p class="fine">One-time setup: $500</p><ul><li>Missed-call text-back</li><li>Review requests</li><li>Client portal login</li></ul><p class="fine">Limited-time price for the first 10 clients. After that, $297/month.</p><button class="btn p" data-go="PAY_STARTER">Claim the $185 Starter deal</button></div>
+<div class="card pop"><span class="badge">Most popular</span><h3>Growth</h3><div class="price">$497<small>/month</small><s class="was">$697</s></div><p class="fine">One-time setup: $750</p><ul><li>Everything in Starter</li><li>AI text replies</li><li>Appointment booking</li><li>Estimate follow-ups</li></ul><p class="fine">Launch sale price. Regular price $697/month.</p><button class="btn p" data-go="PAY_GROWTH">Choose Growth</button></div>
+<div class="card"><h3>Premium</h3><div class="price">$797<small>/month</small><s class="was">$997</s></div><p class="fine">One-time setup: $1,000</p><ul><li>Everything in Growth</li><li>AI phone receptionist</li><li>Priority support</li></ul><p class="fine">Launch sale price. Regular price $997/month.</p><button class="btn" data-go="PAY_PREMIUM">Choose Premium</button></div>
+</div>
+<p class="fine" style="margin-top:14px">Texting and phone usage is included at normal contractor volumes. Very high volume may need a custom quote.</p>
+</div></section>
+
+<section class="alt" id="why"><div class="wrap">
+<h2>Why companies pick AON AI</h2>
+<div class="grid2" style="gap:24px 48px">
+<div><h3>Built by an automation student</h3><p>I study automation technology and set up every system myself. You talk to the person who built it.</p></div>
+<div><h3>Made for the trades</h3><p>Messages use your services, hours and area, so they sound like your company.</p></div>
+<div><h3>You stay in control</h3><p>You approve the wording before launch, and every conversation shows in your portal.</p></div>
+<div><h3>Honest about results</h3><p>No one can promise jobs. We show you the numbers and keep improving the messages.</p></div>
+</div></div></section>
+
+<section><div class="wrap" style="max-width:760px">
+<h2>Questions</h2>
+<details><summary>Is the trial really free?</summary><p>Yes. You pay nothing for 14 days. You only pay the setup fee and monthly plan if you choose to continue.</p></details>
+<details><summary>Do you guarantee more jobs?</summary><p>No. Results depend on your market, pricing and response time. You’ll see the data and can judge for yourself.</p></details>
+<details><summary>How does the first-10-clients offer work?</summary><p>The first 10 clients who sign up pay $185/month for Starter instead of $297. After 10 clients have joined, Starter is $297/month.</p></details>
+<details><summary>Will customers know it’s automated?</summary><p>You choose the wording. Messages come from your company’s number, and customers can reply STOP to opt out.</p></details>
+<details><summary>How do I pay or cancel?</summary><p>Pay by card through secure checkout, billed monthly. To cancel, give 30 days’ notice by text or email.</p></details>
+</div></section>
+
+<section class="alt" id="start"><div class="wrap">
+<h2>Start with a free after-hours call test</h2>
+<p>I’ll call your business after hours and tell you whether anyone answered. Fill this in to build a text message to me.</p>
+<form class="form" id="lead" autocomplete="on">
+<label for="f-name">Your name</label><input id="f-name" required>
+<label for="f-co">Company name</label><input id="f-co" required>
+<label for="f-phone">Business phone</label><input id="f-phone" type="tel" inputmode="tel" required>
+<label for="f-trade">Trade</label><select id="f-trade"><option>HVAC</option><option>Electrical</option><option>Roofing</option><option>Other trade</option></select>
+<label for="f-int">What would you like?</label><select id="f-int"><option>A free after-hours call test</option><option>To start the 14-day free trial</option><option>To ask a question</option></select>
+<div class="cta"><button class="btn p" type="submit">Build my message</button></div>
+</form>
+<div class="msgbox" id="msgbox">
+<p id="msgtext"></p>
+<button class="btn" id="copy" type="button">Copy message</button>
+<a class="btn p" id="smslink" href="sms:4702700074">Text it to 470-270-0074</a>
+<p class="fine" style="margin:12px 0 0">Nothing is sent until you tap send in your messaging app. You can also call or text 470-270-0074 directly.</p>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© AON AI (Always On Call). Georgia. No results are guaranteed. Automated messages follow carrier and consent rules, and recipients can reply STOP to opt out.</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+// ===== EDIT THESE LINKS =====
+var LINKS={
+ LOGIN:"",        // your client portal login URL
+ TRIAL:"",        // booking link for the free trial call (leave empty to use the form)
+ PAY_STARTER:"",  // secure checkout link for Starter ($185/mo for first 10 clients, then $297)
+ PAY_GROWTH:"",   // secure checkout link for Growth ($497/mo + $750 setup)
+ PAY_PREMIUM:""   // secure checkout link for Premium ($797/mo + $1,000 setup)
+};
+function toast(m){var t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},3800)}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-go]");if(!b)return;var k=b.getAttribute("data-go"),u=LINKS[k];
+ if(u){window.open(u,"_blank","noopener");return}
+ if(k==="LOGIN"){toast("Client login opens soon. Call or text 470-270-0074 for access.");return}
+ document.getElementById("f-int").value="To start the 14-day free trial";
+ document.getElementById("start").scrollIntoView();
+ toast(k==="TRIAL"?"Fill in this form and I’ll set up your free trial.":"Checkout isn’t live yet. Fill in this form and I’ll set up your trial.")});
+
+// ===== Calculator =====
+var usd=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
+function num(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:0}
+function calc(){
+ var calls=num("c-calls"),job=num("c-job"),rate=Math.min(num("c-rate"),100)/100;
+ var lost=calls*4.33*rate*job,win=lost*0.25;
+ document.getElementById("o-lost").textContent=usd.format(lost);
+ var w=document.getElementById("o-win");
+ if(lost<=0){w.textContent="Enter your numbers above to see an estimate.";return}
+ var x=win/497;
+ w.textContent=x>=1
+  ?"Winning back just 1 in 4 of those is about "+usd.format(win)+" a month, or "+x.toFixed(1)+" times the $497 Growth plan."
+  :"Winning back just 1 in 4 of those is about "+usd.format(win)+" a month. Starter, at $185/month for the first 10 clients, is built for this.";
+}
+["c-calls","c-job","c-rate"].forEach(function(id){document.getElementById(id).addEventListener("input",calc)});
+calc();
+
+// ===== Demo =====
+var T={
+ hvac:{who:"Jordan",num:"(706) 555-0142",msgs:[["ai","Hi, this is Peach State Heating & Air. Sorry we missed you. What’s going on with your system?"],["cu","AC stopped blowing cold air"],["ai","Sorry to hear that. What’s the service address?"],["cu","214 Oak St, Columbus"],["ai","Thanks. We have 9 a.m. or 1 p.m. tomorrow. Which works?"],["cu","9 a.m."],["ai","You’re booked for 9 a.m. tomorrow. A technician will text before arriving."]],note:"AC not cooling, 214 Oak St. Booked for 9 a.m. tomorrow."},
+ elec:{who:"Maria",num:"(478) 555-0187",msgs:[["ai","Hi, this is Bright Line Electric. We missed your call. How can we help?"],["cu","Half my outlets have no power"],["ai","Is anything sparking, hot or smelling burnt? If so, call 911 now."],["cu","No, just dead"],["ai","Thanks. What’s the address, and is today or tomorrow better?"],["cu","88 Pine Ave, Macon. Today if possible"],["ai","We can be there between 4 and 6 p.m. today. Confirming now."]],note:"Dead outlets, no safety risk. 88 Pine Ave. Visit today 4–6 p.m."},
+ roof:{who:"Chris",num:"(706) 555-0129",msgs:[["ai","Hi, this is Summit Roofing. We missed your call. Are you looking for a repair or a new roof?"],["cu","Leak after the storm, ceiling is stained"],["ai","Sorry about that. Can you send a photo and your address? We’ll schedule a free inspection."],["cu","Sent. 9 Maple Ct, Augusta"],["ai","Got it. We have Thursday at 10 a.m. or Friday at 2 p.m."],["cu","Thursday"],["ai","Inspection booked for Thursday at 10 a.m. See you then."]],note:"Storm leak, photo received. Inspection Thursday 10 a.m."}
+};
+var trade="hvac",timers=[];
+var scr=document.getElementById("screen"),play=document.getElementById("play");
+function clearDemo(){timers.forEach(clearTimeout);timers=[];play.disabled=false;play.textContent="Play missed call";scr.innerHTML='<div class="ev">Press play to see what happens when you can’t answer.</div>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function add(h){scr.insertAdjacentHTML("beforeend",h)}
+document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){trade=b.dataset.t;document.querySelectorAll("[data-t]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});clearDemo()}});
+play.onclick=function(){clearDemo();play.disabled=true;var d=T[trade];scr.innerHTML="";var t=0;
+ function at(ms,fn){t+=ms;timers.push(setTimeout(fn,t))}
+ add('<div class="ev">7:42 PM · You’re on a job</div>');
+ at(700,function(){add('<div class="ev miss">Missed call from '+esc(d.num)+'</div>')});
+ at(1300,function(){add('<div class="ev">Text sent in 4 seconds</div>')});
+ d.msgs.forEach(function(m){at(1300,function(){add('<div class="msg '+m[0]+'">'+esc(m[1])+'</div>')})});
+ at(1200,function(){add('<div class="note"><b>Sent to '+esc(d.who)+':</b> '+esc(d.note)+'</div>')});
+ at(300,function(){play.disabled=false;play.textContent="Play again"});
+};
+
+// ===== Portal preview =====
+var D={
+ calls:[["Jordan R. · AC repair","Missed, texted back · 7:42 PM"],["Maria L. · Panel upgrade","Answered · 3:10 PM"],["Chris T. · Roof leak","Missed, booked · 11:05 AM"]],
+ texts:[["Jordan R.","“214 Oak St, Columbus”"],["Dana W.","“Can you come Friday?”"],["Sam P.","“Thanks, see you then”"]],
+ sched:[["Thu 9:00 AM · AC diagnostic","Jordan R."],["Thu 1:00 PM · Roof inspection","Chris T."],["Fri 10:30 AM · Outlet repair","Maria L."]]
+};
+function dash(k){document.getElementById("dbody").innerHTML=D[k].map(function(r){return '<div class="row"><span>'+esc(r[0])+'</span><span>'+esc(r[1])+'</span></div>'}).join("")}
+document.querySelectorAll("[data-d]").forEach(function(b){b.onclick=function(){document.querySelectorAll("[data-d]").forEach(function(x){x.setAttribute("aria-pressed",x===b)});dash(b.dataset.d)}});
+dash("calls");
+
+// ===== Lead form: builds a text, never sends anything itself =====
+var msgText="";
+document.getElementById("lead").addEventListener("submit",function(e){
+ e.preventDefault();
+ var g=function(id){return document.getElementById(id).value.trim()};
+ msgText="Hi Mikael, this is "+g("f-name")+" with "+g("f-co")+" ("+g("f-trade")+"). My business number is "+g("f-phone")+". I'd like "+g("f-int").charAt(0).toLowerCase()+g("f-int").slice(1)+".";
+ document.getElementById("msgtext").textContent=msgText;
+ document.getElementById("smslink").href="sms:4702700074?&body="+encodeURIComponent(msgText);
+ var box=document.getElementById("msgbox");box.style.display="block";box.scrollIntoView({block:"nearest"});
+});
+document.getElementById("copy").addEventListener("click",function(){
+ try{navigator.clipboard.writeText(msgText).then(function(){toast("Message copied. Paste it into a text to 470-270-0074.")},function(){toast("Couldn’t copy. Select the text and copy it by hand.")})}catch(err){toast("Couldn’t copy. Select the text and copy it by hand.")}
+});
+</script>
+</body>
+</html>
